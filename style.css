@@ -150,6 +150,69 @@ a:focus-visible {
   padding-bottom: var(--band-pad);
 }
 
+.hero__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(24px, 3vw, 36px);
+}
+
+/* Announcement chip above the hero title */
+
+.announce {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 16px 6px 6px;
+  border: 1px solid var(--ember-line);
+  border-radius: 999px;
+  background: var(--ember-tint);
+  font-size: 0.9375rem;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.announce:hover {
+  border-color: var(--ember);
+  background: rgba(232, 116, 59, 0.18);
+}
+
+.announce__tag {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ember);
+  color: var(--ember-ink);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.announce__text {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.announce__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--ember-line);
+  color: var(--ember);
+}
+
+.announce__link .icon {
+  transition: transform 150ms ease-out;
+}
+
+.announce:hover .announce__link .icon {
+  transform: translate(2px, -2px);
+}
+
 .hero__title {
   font-size: clamp(2.5rem, 8vw, 7rem);
   font-weight: 500;
@@ -479,6 +542,9 @@ a:focus-visible {
 }
 
 .cover__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
   padding: 14px 20px;
   border-bottom: 1px solid var(--ember-line);
   font-family: var(--mono);
@@ -488,11 +554,18 @@ a:focus-visible {
   color: var(--text-3);
 }
 
-/* Responsive Odesli embed: 16:9 artwork plus its 52px link bar */
+.cover__title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Responsive 16:9 YouTube embed */
 .embed {
   position: relative;
-  height: 0;
-  padding-bottom: calc(56.25% + 52px);
+  aspect-ratio: 16 / 9;
 }
 
 .embed iframe {
@@ -687,6 +760,12 @@ a:focus-visible {
 
 /* Responsive */
 
+@media (max-width: 459px) {
+  .announce__domain {
+    display: none;
+  }
+}
+
 @media (max-width: 359px) {
   .pill {
     padding: 0;
@@ -704,7 +783,8 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .index__row:hover .index__name {
+  .index__row:hover .index__name,
+  .announce:hover .announce__link .icon {
     transform: none;
   }
 }

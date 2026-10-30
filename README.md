@@ -60,6 +60,7 @@ In its section:
 - Swap the badge: `<span class="badge badge--live"><span class="dot" aria-hidden="true"></span>Live</span>`
 - Make the label ember: `class="label label--ember"`
 - Replace the buttons with real links, for example `<a class="btn btn--fill" href="https://example.com" target="_blank" rel="noopener">Play</a>`. Use `btn--outline` for a second link and `btn--soon` (a `<span>`, not a link) for a channel that does not exist yet.
+- If it has its own website, make that the `btn--fill` button and add a `Website` row to its `specs` (see EmberBeats).
 - Replace the `slot` placeholder with a screenshot: `<img src="/images/pocket-garden.png" alt="..." style="width: 100%; border-radius: 20px">`
 
 In its index row: add `index__row--live` to the `<a>` and change the status to `<span class="status status--live">…Live</span>`.
