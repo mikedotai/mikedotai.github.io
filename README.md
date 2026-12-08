@@ -6,7 +6,7 @@ Plain HTML and CSS, no build step. `.nojekyll` turns off GitHub's Jekyll build, 
 
 | File | What it is |
 |---|---|
-| `index.html` | All page content: header, hero with project index, project sections, workshop cards, footer |
+| `index.html` | All page content: header, hero with the index, the three bands (Channels, VersaTale, Commissions), closing call to action, footer |
 | `style.css` | Colors (CSS variables at the top), layout, responsive rules |
 | `favicon.svg` | Browser tab icon (ember dot) |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll |
@@ -14,61 +14,52 @@ Plain HTML and CSS, no build step. `.nojekyll` turns off GitHub's Jekyll build, 
 ## Preview locally
 
 ```bash
-python3 -m http.server 4173
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Then open http://localhost:4173.
+Then open http://127.0.0.1:4173. Opening `index.html` straight from disk won't load the styles, because the page links `/style.css` from the site root.
 
 ## Page structure
 
-Each project appears in two places, and every block in `index.html` starts with a comment:
+Every block in `index.html` starts with a comment.
 
-1. **Index row** in the hero (`<!-- INDEX 02: placeholder -->`). Number, name, category, status, and a link down to the project.
-2. **One of:**
-   - a **full section** (`<!-- PROJECT 02: ... -->`): name, pitch, description, details list, buttons and a picture, or
-   - a **workshop card** (`<!-- CARD 03: placeholder -->`) for early-stage projects: number, name, one-liner.
+1. **Announcement** (`<!-- ANNOUNCEMENT -->`): the pill above the headline. It currently points down to VersaTale.
+2. **Index** (`<!-- INDEX -->`): three rows in the hero, one per band. Each row has a number, name, category, status and a link to its band's `id`.
+3. **Bands** (`<!-- 01 CHANNELS -->`, `<!-- 02 VERSATALE -->`, `<!-- 03 COMMISSIONS -->`): one full-width section per index row. Each band's heading carries the same number as its index row.
 
-When you rename a project, change it in both places.
+When you change a band's name or status, change its index row too.
 
-## Name a workshop project
+Backgrounds and sides alternate: `band--tile` gives the lighter background, `band--flip` puts the text on the right. Keep them alternating if you add or remove a band.
 
-```html
-<!-- before -->
-<h3 class="card__name">Project 03</h3>
-<p class="card__line">One-line hook goes here.</p>
+## Statuses
 
-<!-- after -->
-<h3 class="card__name">Pocket Garden</h3>
-<p class="card__line">A tiny garden that grows while you sleep.</p>
-```
+A status is a dot plus a word.
 
-Then update its index row (`index__name`, and `index__cat` instead of `—`).
+- **Live** (ember, filled dot): `<span class="status status--live"><span class="dot" aria-hidden="true"></span>Live</span>`. In the index, also add `index__row--live` to the row's `<a>`.
+- **Not out yet** (grey, hollow dot): `<span class="status"><span class="dot" aria-hidden="true"></span>In progress</span>`
 
-## Promote a card to a full section
+## When VersaTale launches
 
-1. Copy the whole `PROJECT 02` `<section>` and paste it after the last project section (before `WORKSHOP`).
-2. Change its `id` (for example `id="pocket-garden"`) and the `id` / `aria-labelledby` pair on the heading.
-3. Alternate the picture side: sections with `project--flip` show the picture on the left. Add or remove `project--flip` so it alternates with the section above. Add `project--band` for the lighter background, so backgrounds alternate too.
-4. Fill in the label (`03 / Games`), name, pitch, description and the `specs` rows.
-5. Delete its workshop card, and point its index row's `href` at the new `id`.
-6. Update the workshop label (`03 — 06`) and the hero line "Five more are in the workshop."
+In the VersaTale band:
 
-## Make a project live
+- Replace the `Status` row's status with the Live version above, and change `Launch` from `Not announced` to the date or `Out now`.
+- Add a `Website` row to the `specs` list: `<div><dt>Website</dt><dd><a href="https://example.com" target="_blank" rel="noopener">example.com</a></dd></div>`
+- Replace the `Get VersaTale news on X` button with a real link, for example `<a class="btn btn--fill" href="https://example.com" target="_blank" rel="noopener">Open VersaTale</a>`.
+- Remove the blinking caret (`<span class="caret" ...>`) from the line inside the dashed frame (`wip__line`).
+- Remove the dashed frame, which means "not out yet": change `<div class="band__media wip">` to `<div class="band__media">`. The spec list then stands on its own with its normal top and bottom lines.
 
-In its section:
+In the index row: add `index__row--live` and switch the status to Live.
 
-- Swap the badge: `<span class="badge badge--live"><span class="dot" aria-hidden="true"></span>Live</span>`
-- Make the label ember: `class="label label--ember"`
-- Replace the buttons with real links, for example `<a class="btn btn--fill" href="https://example.com" target="_blank" rel="noopener">Play</a>`. Use `btn--outline` for a second link and `btn--soon` (a `<span>`, not a link) for a channel that does not exist yet.
-- If it has its own website, make that the `btn--fill` button and add a `Website` row to its `specs` (see EmberBeats).
-- Replace the `slot` placeholder with a screenshot: `<img src="/images/pocket-garden.png" alt="..." style="width: 100%; border-radius: 20px">`
+In the announcement: swap the text (for example `New` / `VersaTale is out`) and point it at the new link.
 
-In its index row: add `index__row--live` to the `<a>` and change the status to `<span class="status status--live">…Live</span>`.
+## Change the commissions email
 
-Keep `target="_blank" rel="noopener"` on every link that leaves the site.
+The address appears four times: the hero's `Email for work` button, the Commissions frame (big link and `Reach out` button), and the footer. Search for `themikeai@proton.me` and replace all of them.
 
 ## Publish
 
 Commit and push to `main`. GitHub Pages rebuilds in about a minute.
 
-Browsers cache `style.css` for up to 10 minutes. Whenever you change it, bump the version in `index.html` (`/style.css?v=2` → `?v=3`) so visitors get the new file with the new HTML instead of a mismatched page.
+Browsers cache `style.css` for up to 10 minutes. Whenever you change it, bump the version in `index.html` (`/style.css?v=7` → `?v=8`) so visitors get the new file with the new HTML instead of a mismatched page.
+
+Design tooling files (`PRODUCT.md`, `DESIGN.md`, `.impeccable/`) stay local: they are listed in `.gitignore`, because anything committed to this repo is published with the website.

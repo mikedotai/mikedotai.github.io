@@ -1,0 +1,4 @@
+# Impeccable design tooling: local only, never published with the site
+.impeccable/
+PRODUCT.md
+DESIGN.md
