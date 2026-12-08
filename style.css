@@ -1,3 +1,63 @@
+/* Fonts: self-hosted (OFL, licences in /fonts). Archivo is variable, so one
+   file per subset serves both weights. "Archivo Fallback" is Arial resized to
+   Archivo's width and vertical metrics, so text barely moves when the web
+   font arrives. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Fragment Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/fragment-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fragment Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/fragment-mono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Archivo Fallback";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 98.3%;
+  ascent-override: 89.5%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Archivo Fallback";
+  font-weight: 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 100.1%;
+  ascent-override: 87.9%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg: #15110F;
   --tile: #1B1613;
@@ -12,8 +72,8 @@
   --ember-tint: rgba(232, 116, 59, 0.12);
   --ember-line: rgba(232, 116, 59, 0.4);
   --hover-tint: rgba(243, 233, 223, 0.04);
-  --font: "Space Grotesk", system-ui, sans-serif;
-  --mono: "Space Mono", ui-monospace, monospace;
+  --font: "Archivo", "Archivo Fallback", sans-serif;
+  --mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
   --gutter: clamp(16px, 4vw, 40px);
   --band-pad: clamp(56px, 8vw, 112px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -39,9 +99,16 @@ body {
   color: var(--text);
   caret-color: var(--ember);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Two weights only: emphasis never asks for a bold the fonts don't ship */
+strong,
+b {
+  font-weight: 500;
 }
 
 ::selection {
@@ -57,6 +124,10 @@ ul,
 dl,
 dd {
   margin: 0;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -109,7 +180,7 @@ a:focus-visible {
   min-height: 44px;
   font-size: 1.375rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .site-nav {
@@ -191,6 +262,8 @@ a:focus-visible {
 
 .announce__text {
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -213,11 +286,12 @@ a:focus-visible {
 }
 
 .hero__title {
-  font-size: clamp(2.5rem, 8vw, 7rem);
+  font-size: clamp(2.75rem, 8vw, 7rem);
   font-weight: 500;
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .hero__row {
@@ -242,6 +316,8 @@ a:focus-visible {
 }
 
 .hero__note {
+  max-width: 60ch;
+  line-height: 1.6;
   color: var(--text-2);
 }
 
@@ -281,7 +357,7 @@ a:focus-visible {
   flex: none;
   width: 24px;
   font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: var(--text-3);
 }
 
@@ -379,18 +455,18 @@ a:focus-visible {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-size: clamp(2.125rem, 5.5vw, 4.5rem);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .band__num {
   flex: none;
   font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
   color: var(--text-3);
 }
 
@@ -401,12 +477,99 @@ a:focus-visible {
 }
 
 .band__desc {
-  max-width: 58ch;
-  color: var(--text-3);
+  max-width: 60ch;
+  line-height: 1.6;
+  color: var(--text-2);
 }
 
 .band__text .actions {
   margin-top: 12px;
+}
+
+/* Arriving on the page lights the bench once: the index ledger is ruled
+   left to right, each live dot lights as its rule reaches it (the
+   in-progress ring stays unlit), and the title's period catches last.
+   Text stays visible throughout; only rules, dots and one glyph move. */
+@media (prefers-reduced-motion: no-preference) {
+  .index__list,
+  .index__row {
+    position: relative;
+  }
+
+  .index__list {
+    border-bottom-color: transparent;
+  }
+
+  .index__row {
+    border-top-color: transparent;
+  }
+
+  .index__row::before,
+  .index__list::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+    transform-origin: 0 50%;
+    animation: rule-in 480ms var(--ease-out) backwards;
+  }
+
+  .index__row::before {
+    top: -1px;
+  }
+
+  .index__list::after {
+    bottom: -1px;
+    animation-delay: 180ms;
+  }
+
+  .index__list li:nth-child(2) .index__row::before {
+    animation-delay: 60ms;
+  }
+
+  .index__list li:nth-child(3) .index__row::before {
+    animation-delay: 120ms;
+  }
+
+  .index .status--live .dot {
+    animation: dot-on 240ms var(--ease-out) backwards;
+  }
+
+  .index__list li:nth-child(1) .dot {
+    animation-delay: 220ms;
+  }
+
+  .index__list li:nth-child(3) .dot {
+    animation-delay: 340ms;
+  }
+
+  .hero__title .ember {
+    animation: catch 640ms var(--ease-out) 420ms backwards;
+  }
+}
+
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes dot-on {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes catch {
+  from {
+    color: var(--text-3);
+  }
+
+  35% {
+    color: var(--ember-hover);
+  }
 }
 
 /* Landing on a band from the index ignites its number and title once,
@@ -476,7 +639,7 @@ a:focus-visible {
   font-size: 1.5rem;
   font-weight: 500;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .channel__handle {
@@ -485,7 +648,9 @@ a:focus-visible {
 }
 
 .channel__line {
+  max-width: 60ch;
   font-size: 0.9375rem;
+  line-height: 1.6;
   color: var(--text-2);
 }
 
@@ -510,7 +675,7 @@ a:focus-visible {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -562,7 +727,7 @@ a:focus-visible {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-color: var(--ember-line);
@@ -577,6 +742,7 @@ a:focus-visible {
 
 .contact__alt {
   margin-top: -8px;
+  line-height: 1.6;
   color: var(--text-2);
 }
 
@@ -621,6 +787,11 @@ a:focus-visible {
   font-size: 0.9375rem;
   text-align: right;
   overflow-wrap: anywhere;
+}
+
+/* A status inside a ledger value matches the other values */
+.specs .status {
+  font-size: inherit;
 }
 
 .actions {
@@ -680,6 +851,23 @@ a:focus-visible {
   background: var(--hover-tint);
 }
 
+/* Press: colour only, instant in and eased out, so nothing shifts under the pointer */
+.btn:active,
+.pill:active {
+  transition-duration: 0ms;
+}
+
+.btn--fill:active {
+  background: var(--ember);
+  border-color: var(--ember);
+}
+
+.btn--outline:active,
+.btn--ghost:active,
+.pill:active {
+  border-color: var(--text);
+}
+
 /* Closing call to action */
 
 .cta {
@@ -701,8 +889,9 @@ a:focus-visible {
   font-size: clamp(1.875rem, 4vw, 3.25rem);
   font-weight: 500;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 /* Footer */
@@ -732,6 +921,12 @@ a:focus-visible {
   color: var(--text);
 }
 
+/* Taller tap areas for the small footer links, without moving the layout */
+.site-footer__links a {
+  padding: 8px 6px;
+  margin: -8px -6px;
+}
+
 /* Responsive: only chrome gets trimmed; content wraps on its own */
 
 @media (max-width: 519px) {
@@ -745,7 +940,7 @@ a:focus-visible {
   }
 }
 
-@media (max-width: 459px) {
+@media (max-width: 479px) {
   .announce__detail,
   .announce__more {
     display: none;

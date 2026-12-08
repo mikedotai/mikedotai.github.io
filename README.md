@@ -54,12 +54,20 @@ In the announcement: swap the text (for example `New` / `VersaTale is out`) and 
 
 ## Change the commissions email
 
-The address appears four times: the hero's `Email for work` button, the Commissions frame (big link and `Reach out` button), and the footer. Search for `themikeai@proton.me` and replace all of them.
+The address appears four times: the hero's `Email for work` button, the Commissions frame (big link and `Reach out` button), and the footer. Search for `themikeai@proton.me` and replace all of them. The big link's visible text is written `themikeai@<wbr>proton.me` (the `<wbr>` lets it break after the `@` on narrow phones), so search for `proton.me` too and keep a `<wbr>` after the `@` in the new address.
+
+## Fonts
+
+Archivo (text and headings, one variable file covers weights 400 and 500) and Fragment Mono (numbers and labels) are self-hosted in `fonts/`, with their SIL Open Font License texts next to them. Keep those `.txt` files when you move or copy the fonts.
+
+- The `@font-face` rules are at the top of `style.css`. The two `latin` files are preloaded in the `<head>` of `index.html`; if you rename a font file, change both places.
+- `Archivo Fallback` is Arial resized to Archivo's measurements, so the page doesn't jump when the web font loads. If you swap Archivo for another font, delete that fallback block or re-measure it.
+- Only weights 400 and 500 exist. Don't use `font-weight: 600` or `700` (or `<strong>` expecting bold): the page turns off faux bold, so heavier weights won't show.
 
 ## Publish
 
 Commit and push to `main`. GitHub Pages rebuilds in about a minute.
 
-Browsers cache `style.css` for up to 10 minutes. Whenever you change it, bump the version in `index.html` (`/style.css?v=7` → `?v=8`) so visitors get the new file with the new HTML instead of a mismatched page.
+Browsers cache `style.css` for up to 10 minutes. Whenever you change it, bump the version in `index.html` (`/style.css?v=8` → `?v=9`) so visitors get the new file with the new HTML instead of a mismatched page.
 
 Design tooling files (`PRODUCT.md`, `DESIGN.md`, `.impeccable/`) stay local: they are listed in `.gitignore`, because anything committed to this repo is published with the website.
