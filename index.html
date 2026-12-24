@@ -3,11 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mike.ai — Professionally playing with AI</title>
-  <meta name="description" content="Stories, code and automations from one person’s workshop. Follow Mike.ai on X and YouTube, watch VersaTale take shape, or get in touch about a commission.">
+  <title>Mike.ai</title>
   <meta name="theme-color" content="#15110F">
-  <meta property="og:title" content="Mike.ai — Professionally playing with AI">
-  <meta property="og:description" content="Stories, code and automations from one person’s workshop. Follow Mike.ai on X and YouTube, watch VersaTale take shape, or get in touch about a commission.">
+  <meta property="og:title" content="Mike.ai">
   <meta property="og:url" content="https://mikedotai.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mike.ai">
@@ -16,200 +14,24 @@
   <link rel="canonical" href="https://mikedotai.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/fragment-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=9">
 </head>
 <body>
-  <header class="site-header wrap">
-    <a class="wordmark" href="/">Mike<span class="ember">.</span>ai</a>
-    <nav class="site-nav" aria-label="Mike.ai elsewhere">
-      <a class="pill" href="https://x.com/intent/follow?screen_name=mikedotai" target="_blank" rel="noopener" aria-label="Follow Mike.ai on X">
+  <main>
+    <nav class="links" aria-label="Mike.ai links">
+      <a class="pill" href="https://x.com/mikedotai" target="_blank" rel="noopener">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-        <span class="pill__label">Follow</span>
+        X
       </a>
-      <a class="pill" href="https://www.youtube.com/@mikedotai" target="_blank" rel="noopener" aria-label="Mike.ai on YouTube">
+      <a class="pill" href="https://www.youtube.com/@mikedotai" target="_blank" rel="noopener">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        <span class="pill__label">YouTube</span>
+        YouTube
       </a>
-      <a class="pill" href="https://github.com/mikedotai" target="_blank" rel="noopener" aria-label="Mike.ai on GitHub">
+      <a class="pill" href="https://github.com/mikedotai" target="_blank" rel="noopener">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        <span class="pill__label">GitHub</span>
+        GitHub
       </a>
     </nav>
-  </header>
-
-  <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero__head">
-        <!-- ANNOUNCEMENT: points at the VersaTale band. Swap or remove when there's newer news. -->
-        <a class="announce" href="#versatale">
-          <span class="announce__tag">In progress</span>
-          <span class="announce__text">VersaTale<span class="announce__detail">: stories built with AI</span></span>
-          <span class="announce__link"><span class="announce__more">See 02</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4v12.17l-5.59-5.58L4 12l8 8 8-8-1.41-1.41L13 16.17V4h-2z"/></svg></span>
-        </a>
-        <h1 class="hero__title" id="hero-title">Professionally playing with AI<span class="ember">.</span></h1>
-      </div>
-
-      <div class="hero__row">
-        <div class="hero__intro">
-          <p class="hero__sub">Stories, code and automations from one person’s workshop.</p>
-          <p class="hero__note">Follow along on X and YouTube. Need something built? Ask.</p>
-          <div class="actions">
-            <a class="btn btn--fill" href="https://x.com/intent/follow?screen_name=mikedotai" target="_blank" rel="noopener">
-              <svg class="icon icon--16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-              Follow @mikedotai
-            </a>
-            <a class="btn btn--ghost" href="mailto:themikeai@proton.me">
-              <svg class="icon icon--16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              Email for work
-            </a>
-          </div>
-        </div>
-
-        <!-- INDEX: one row per band below. Keep numbers, names and statuses in step with the bands. -->
-        <nav class="index" aria-label="On this page">
-          <ul class="index__list">
-            <li>
-              <a class="index__row index__row--live" href="#channels">
-                <span class="index__num">01</span>
-                <span class="index__name">Channels</span>
-                <span class="index__cat">X · YouTube</span>
-                <span class="status status--live"><span class="dot" aria-hidden="true"></span>Live</span>
-              </a>
-            </li>
-            <li>
-              <a class="index__row" href="#versatale">
-                <span class="index__num">02</span>
-                <span class="index__name">VersaTale</span>
-                <span class="index__cat">Stories with AI</span>
-                <span class="status"><span class="dot" aria-hidden="true"></span>In progress</span>
-              </a>
-            </li>
-            <li>
-              <a class="index__row index__row--live" href="#commissions">
-                <span class="index__num">03</span>
-                <span class="index__name">Commissions</span>
-                <span class="index__cat">Code · Automation</span>
-                <span class="status status--live"><span class="dot" aria-hidden="true"></span>Open</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </section>
-
-    <!-- 01 CHANNELS -->
-    <section class="band band--tile" id="channels" aria-labelledby="channels-title">
-      <div class="band__inner wrap">
-        <div class="band__text">
-          <h2 class="band__title" id="channels-title"><span class="band__num">01</span>Channels</h2>
-          <p class="band__pitch">Where new work shows up first.</p>
-          <p class="band__desc">X carries the news and every launch. YouTube is the newest channel: subscribe now and the first upload finds you.</p>
-        </div>
-
-        <ul class="band__media channels">
-          <li class="channel">
-            <div class="channel__body">
-              <p class="channel__name">X <span class="channel__handle">@mikedotai</span></p>
-              <p class="channel__line">The main channel. News and launches land here first.</p>
-            </div>
-            <a class="btn btn--fill" href="https://x.com/intent/follow?screen_name=mikedotai" target="_blank" rel="noopener" aria-label="Follow @mikedotai on X">Follow</a>
-          </li>
-          <li class="channel">
-            <div class="channel__body">
-              <p class="channel__name">YouTube <span class="channel__handle">@mikedotai</span></p>
-              <p class="channel__line">New channel. No uploads yet.</p>
-            </div>
-            <a class="btn btn--outline" href="https://www.youtube.com/@mikedotai" target="_blank" rel="noopener" aria-label="Subscribe to @mikedotai on YouTube">Subscribe</a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 02 VERSATALE (in progress: no link, no date until it launches) -->
-    <section class="band band--flip" id="versatale" aria-labelledby="versatale-title">
-      <div class="band__inner wrap">
-        <div class="band__text">
-          <h2 class="band__title" id="versatale-title"><span class="band__num">02</span>VersaTale</h2>
-          <p class="band__pitch">A new project, still on the workbench.</p>
-          <p class="band__desc">There’s no link and no date yet. News lands on X first.</p>
-          <div class="actions">
-            <a class="btn btn--ghost" href="https://x.com/mikedotai" target="_blank" rel="noopener">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-              Get VersaTale news on X
-            </a>
-          </div>
-        </div>
-
-        <div class="band__media wip">
-          <p class="wip__line">Building stories with the help of AI<span class="caret" aria-hidden="true"></span></p>
-          <dl class="specs">
-            <div><dt>Status</dt><dd><span class="status"><span class="dot" aria-hidden="true"></span>In progress</span></dd></div>
-            <div><dt>Launch</dt><dd>Not announced</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 COMMISSIONS -->
-    <section class="band band--tile" id="commissions" aria-labelledby="commissions-title">
-      <div class="band__inner wrap">
-        <div class="band__text">
-          <h2 class="band__title" id="commissions-title"><span class="band__num">03</span>Commissions</h2>
-          <p class="band__pitch">Code and automations, built for you.</p>
-          <p class="band__desc">Something that needs building or automating? Reach out and describe what you need.</p>
-        </div>
-
-        <div class="band__media contact">
-          <div class="contact__body">
-            <a class="contact__mail" href="mailto:themikeai@proton.me">themikeai@<wbr>proton.me</a>
-            <p class="contact__alt">or send a DM to <a href="https://x.com/mikedotai" target="_blank" rel="noopener">@mikedotai</a> on X</p>
-            <dl class="specs">
-              <div><dt>Work</dt><dd>Code, automations</dd></div>
-              <div><dt>Status</dt><dd><span class="status status--live"><span class="dot" aria-hidden="true"></span>Open</span></dd></div>
-            </dl>
-            <div class="actions">
-              <a class="btn btn--fill" href="mailto:themikeai@proton.me">
-                <svg class="icon icon--16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                Reach out
-              </a>
-              <a class="btn btn--ghost" href="https://x.com/mikedotai" target="_blank" rel="noopener" aria-label="Send a DM to @mikedotai on X">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-                DM on X
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta" aria-labelledby="cta-title">
-      <div class="cta__inner wrap">
-        <h2 class="cta__title" id="cta-title">Want to know what ships next<span class="ember">?</span></h2>
-        <div class="actions">
-          <a class="btn btn--fill btn--lg" href="https://x.com/intent/follow?screen_name=mikedotai" target="_blank" rel="noopener">
-            <svg class="icon icon--16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-            Follow @mikedotai
-          </a>
-          <a class="btn btn--ghost btn--lg" href="https://www.youtube.com/@mikedotai" target="_blank" rel="noopener">
-            <svg class="icon icon--16" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            Subscribe on YouTube
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <footer class="site-footer wrap">
-    <div class="site-footer__inner">
-      <span>© 2026 Mike.ai</span>
-      <span class="site-footer__links">
-        <a href="https://x.com/mikedotai" target="_blank" rel="noopener">X</a>
-        <a href="https://www.youtube.com/@mikedotai" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://github.com/mikedotai" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:themikeai@proton.me">themikeai@proton.me</a>
-      </span>
-    </div>
-  </footer>
 </body>
 </html>
